@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <title>Frontend Mentor | FAQ accordion</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Work Sans", sans-serif;
+    }
+
+    body {
+      background-color: hsl(275, 100%, 97%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bgimage img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+      z-index: -1;
+  object-fit: cover;
+
+    }
+
+    .faq-container {
+      background: #fff;
+      width: 150%;
+      max-width: 450px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .faq-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .faq-header img {
+  width: 25px; 
+  height: 25px;
+}
+
+.faq-header h1 {
+  font-size: 32px; 
+  font-weight: 700;
+  color: hsl(292, 42%, 14%);
+}
+
+    .faq-item {
+      border-bottom: 1px solid hsl(275, 100%, 97%);
+      padding: 15px 0;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: hsl(292, 42%, 14%);
+    }
+
+    .faq-question:hover {
+      color: hsl(292, 16%, 49%);
+    }
+
+
+
+
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  color: #555;
+  line-height: 1.6;
+  transition: max-height 0.4s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+}
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+      text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+      .faq-container {
+        padding: 20px;
+      }
+      .faq-header h1 {
+        font-size: 22px;
+      }
+      .faq-question span {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bgimage">
+    <img src="assets/images/background-pattern-desktop.svg" alt="">
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-header">
+      <img src="assets/images/icon-star.svg" alt="">
+      <h1>FAQs</h1>
+    </div>
+
+    <div class="faq-item active">
+      <div class="faq-question">
+        <span>What is Frontend Mentor, and how will it help me?</span>
+        <i><img src="assets/images/icon-minus.svg" alt=""></i>
+      </div>
+      <div class="faq-answer">
+        Frontend Mentor offers realistic coding challenges to help developers
+        improve their frontend coding skills with projects in HTML, CSS, and
+        JavaScript. It’s suitable for all levels and ideal for portfolio building.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Is Frontend Mentor free?</span>
+        <i><img src="assets/images/icon-plus.svg" alt=""></i>
+      </div>
+      <div class="faq-answer">
+        Yes! Most challenges are free, with premium ones available for those who
+        want to take their skills further.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Can I use Frontend Mentor projects in my portfolio?</span>
+        <i><img src="assets/images/icon-plus.svg" alt=""></i>
+      </div>
+      <div class="faq-answer">
+        Definitely! You can showcase your completed projects in your portfolio
+        to demonstrate your skills to potential employers.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How can I get help if I'm stuck on a challenge?</span>
+        <i><img src="assets/images/icon-plus.svg" alt=""></i>
+      </div>
+      <div class="faq-answer">
+        The Frontend Mentor community is very supportive. You can ask questions,
+        get feedback, and learn from others’ solutions.
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">keerthana</a>.
+  </div>
+
+
+
+<script>
+  const faqs = document.querySelectorAll('.faq-item');
+
+  faqs.forEach(faq => {
+    const question = faq.querySelector('.faq-question');
+    const icon = faq.querySelector('i img');
+
+    question.addEventListener('click', () => {
+      faqs.forEach(item => {
+        if (item !== faq) {
+          item.classList.remove('active');
+          item.querySelector('i img').src = "assets/images/icon-plus.svg";
+        }
+      });
+
+      faq.classList.toggle('active');
+      icon.src = faq.classList.contains('active')
+        ? "assets/images/icon-minus.svg"
+        : "assets/images/icon-plus.svg";
+    });
+  });
+</script>
+
+</body>
+</html>
